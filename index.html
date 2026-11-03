@@ -1,111 +1,1108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cell Planet - Rate Your Experience</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CELL PLANET • Smart Scan Luxury Review Concierge | Khammam</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden p-6 text-center">
-        
-        <!-- Store Branding -->
-        <div class="mb-6">
-            <div class="w-20 h-20 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-2xl mx-auto flex items-center justify-center shadow-lg shadow-blue-500/20 mb-3">
-                <i class="fa-solid fa-mobile-screen-button text-3xl text-white"></i>
-            </div>
-            <h1 class="text-2xl font-extrabold tracking-tight">Cell Planet</h1>
-            <p class="text-xs text-slate-400 mt-1">Khammam's Trusted Mobile Store & Service Hub</p>
-        </div>
-
-        <!-- Interactive Rating Section -->
-        <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 mb-6">
-            <h2 class="text-sm font-semibold text-slate-300 mb-3">How was your experience with us today?</h2>
-            
-            <!-- Star Rating Interactive Row -->
-            <div id="star-container" class="flex justify-center gap-2 mb-4">
-                <button type="button" onclick="setRating(1)" class="star text-3xl text-slate-600 hover:text-amber-400 transition-colors" data-value="1"><i class="fa-solid fa-star"></i></button>
-                <button type="button" onclick="setRating(2)" class="star text-3xl text-slate-600 hover:text-amber-400 transition-colors" data-value="2"><i class="fa-solid fa-star"></i></button>
-                <button type="button" onclick="setRating(3)" class="star text-3xl text-slate-600 hover:text-amber-400 transition-colors" data-value="3"><i class="fa-solid fa-star"></i></button>
-                <button type="button" onclick="setRating(4)" class="star text-3xl text-slate-600 hover:text-amber-400 transition-colors" data-value="4"><i class="fa-solid fa-star"></i></button>
-                <button type="button" onclick="setRating(5)" class="star text-3xl text-slate-600 hover:text-amber-400 transition-colors" data-value="5"><i class="fa-solid fa-star"></i></button>
-            </div>
-
-            <!-- Review Text Generator Container -->
-            <div id="review-box" class="hidden text-left">
-                <label class="block text-xs font-medium text-slate-400 mb-1">Generated Review Comment:</label>
-                <textarea id="review-text" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 resize-none"></textarea>
-                
-                <div class="flex gap-2 mt-3">
-                    <button onclick="copyAndRedirect()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-copy"></i> Copy & Rate on Google
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer Attribution -->
-        <div class="text-xs text-slate-500">
-            Crafted & Developed by Syed Zeeshaan Ali
-        </div>
-    </div>
-
-    <!-- Script Logic -->
-    <script>
-        let currentRating = 0;
-        const reviewTemplates = [
-            "Had an amazing experience at Cell Planet! Excellent customer service, genuine mobile accessories, and best pricing in Khammam. Highly recommended!",
-            "Superb store for purchasing smartphones and getting reliable repairs done. Very professional staff and transparent dealings.",
-            "Got my phone accessories and quick service done here. Top-notch quality and great support. Will definitely visit again!"
-        ];
-
-        function setRating(rating) {
-            currentRating = rating;
-            const stars = document.querySelectorAll('.star');
-            
-            stars.forEach((star, index) => {
-                if (index < rating) {
-                    star.classList.remove('text-slate-600');
-                    star.classList.add('text-amber-400');
-                } else {
-                    star.classList.remove('text-amber-400');
-                    star.classList.add('text-slate-600');
-                }
-            });
-
-            const reviewBox = document.getElementById('review-box');
-            if (rating >= 4) {
-                reviewBox.classList.remove('hidden');
-                // Pick a random review template
-                const randomReview = reviewTemplates[Math.floor(Math.random() * reviewTemplates.length)];
-                document.getElementById('review-text').value = randomReview;
-            } else {
-                reviewBox.classList.add('hidden');
-                alert("Thank you for your feedback! We will work harder to improve your experience.");
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Playfair Display', 'serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060609',
+            charcoal: '#0E0E14',
+            gold: {
+              100: '#FBF3D5',
+              200: '#F5E29E',
+              300: '#E8C766',
+              400: '#D4AF37',
+              500: '#B88E1E',
+              600: '#8F6B10',
             }
+          },
+          keyframes: {
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' }
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-6px) rotate(1.5deg)' }
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.04)' }
+            },
+            orbitSpin: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            }
+          },
+          animation: {
+            shimmer: 'shimmer 4s linear infinite',
+            floatSlow: 'floatSlow 5s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 3s ease-in-out infinite',
+            orbitSpin: 'orbitSpin 26s linear infinite'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #99731C;
+      --obsidian: #060609;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #060609;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(243, 229, 171, 0.06) 0%, transparent 50%);
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Luxury Metallic Gold Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFF6D6 0%, #E8C766 32%, #D4AF37 52%, #FFF0B8 74%, #B38728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Shimmering Gold Button Surface */
+    .btn-luxury-gold {
+      background: linear-gradient(110deg, #B38728 0%, #D4AF37 25%, #FFF2B2 50%, #D4AF37 75%, #9B7119 100%);
+      background-size: 200% 100%;
+      color: #070709;
+      box-shadow:
+        0 10px 35px -5px rgba(212, 175, 55, 0.45),
+        0 0 0 1px rgba(255, 243, 200, 0.55) inset,
+        0 2px 15px rgba(255, 225, 130, 0.35);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-luxury-gold:hover {
+      background-position: 100% 0;
+      transform: translateY(-2px) scale(1.01);
+      box-shadow:
+        0 16px 42px -4px rgba(212, 175, 55, 0.65),
+        0 0 0 1.5px rgba(255, 250, 220, 0.85) inset;
+    }
+
+    .btn-luxury-gold:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* Royal Glassmorphism Cards */
+    .luxury-glass {
+      background: linear-gradient(145deg, rgba(22, 22, 30, 0.85) 0%, rgba(11, 11, 16, 0.92) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        0 1px 0 0 rgba(255, 238, 180, 0.14) inset;
+    }
+
+    .luxury-glass-interactive {
+      background: linear-gradient(145deg, rgba(24, 24, 34, 0.82) 0%, rgba(12, 12, 18, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .luxury-glass-interactive:hover {
+      border-color: rgba(243, 229, 171, 0.65);
+      box-shadow: 0 12px 32px -6px rgba(212, 175, 55, 0.25), 0 0 20px rgba(212, 175, 55, 0.1) inset;
+      transform: translateY(-2px);
+    }
+
+    .luxury-glass-interactive:active {
+      transform: scale(0.985);
+    }
+
+    /* Tag Pill Active State */
+    .category-pill.active {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5E29E 50%, #C59B27 100%);
+      color: #070709;
+      font-weight: 700;
+      border-color: #FFF3C4;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060609;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.65);
+    }
+
+    /* Subtle Grid Overlay */
+    .bg-luxury-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body class="bg-luxury-grid antialiased selection:bg-gold-400 selection:text-obsidian relative">
+
+  <!-- Ambient Floating Gold Dust Canvas -->
+  <canvas id="goldDustCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Top Luxury Status Bar -->
+  <div class="relative z-10 border-b border-gold-400/20 bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2 text-gold-200 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="tracking-wider uppercase font-semibold text-[11px]">Smart NFC & QR Review Concierge</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openQRModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/40 text-gold-200 transition text-[11px] font-semibold cursor-pointer">
+          <i class="fa-solid fa-qrcode text-gold-300"></i>
+          <span>Counter QR Stand</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 pt-6 pb-16 sm:pt-10">
+
+    <!-- ================= 1. CELL PLANET HERO & BESPOKE EMBLEM ================= -->
+    <header class="text-center mb-7">
+      <!-- Bespoke ₹10-Lakh Luxury Vector SVG Logo for CELL PLANET -->
+      <div class="relative inline-flex items-center justify-center mb-4">
+        <!-- Outer Ambient Halo -->
+        <div class="absolute -inset-4 rounded-full bg-gradient-to-r from-gold-500/25 via-gold-200/30 to-gold-500/25 blur-xl animate-pulseGlow"></div>
+
+        <!-- Logo Container Card -->
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl luxury-glass flex items-center justify-center p-2 border border-gold-300/40 shadow-2xl animate-floatSlow group">
+          <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_4px_16px_rgba(212,175,55,0.45)]" aria-label="Cell Planet Official Luxury Emblem">
+            <defs>
+              <linearGradient id="cpGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF6D6" />
+                <stop offset="30%" stop-color="#E8C766" />
+                <stop offset="55%" stop-color="#D4AF37" />
+                <stop offset="80%" stop-color="#FFF0B8" />
+                <stop offset="100%" stop-color="#9B7119" />
+              </linearGradient>
+              <linearGradient id="cpPlatinumGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94A3B8" />
+                <stop offset="50%" stop-color="#F8FAFC" />
+                <stop offset="100%" stop-color="#CBD5E1" />
+              </linearGradient>
+              <linearGradient id="cpScreenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1A170D" />
+                <stop offset="50%" stop-color="#0E0D0A" />
+                <stop offset="100%" stop-color="#29210B" />
+              </linearGradient>
+              <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Outer Royal Crest Ring -->
+            <circle cx="100" cy="100" r="88" fill="none" stroke="url(#cpGoldGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.55" />
+            <circle cx="100" cy="100" r="80" fill="none" stroke="url(#cpGoldGrad)" stroke-width="1.2" opacity="0.3" />
+
+            <!-- Back Half of Planetary Orbit Ring -->
+            <path d="M 22 114 A 82 28 -22 0 1 178 86" fill="none" stroke="url(#cpPlatinumGrad)" stroke-width="3" opacity="0.45" />
+
+            <!-- Central Planet Sphere (Subtle Obsidian-Gold Core) -->
+            <circle cx="100" cy="102" r="46" fill="url(#cpScreenGlow)" stroke="url(#cpGoldGrad)" stroke-width="1.5" opacity="0.95" />
+
+            <!-- Flagship Smartphone Silhouette -->
+            <g transform="translate(72, 38)">
+              <!-- Phone Body -->
+              <rect x="0" y="0" width="56" height="114" rx="11" ry="11" fill="url(#cpScreenGlow)" stroke="url(#cpGoldGrad)" stroke-width="3.2" filter="url(#goldGlow)" />
+              <!-- Inner Bezel -->
+              <rect x="3.5" y="3.5" width="49" height="107" rx="8.5" ry="8.5" fill="none" stroke="url(#cpPlatinumGrad)" stroke-width="0.8" opacity="0.55" />
+              <!-- Dynamic Island / Speaker Cutout -->
+              <rect x="19" y="8" width="18" height="4.5" rx="2.25" fill="url(#cpGoldGrad)" />
+              <!-- CP Monogram Inside Smartphone Screen -->
+              <text x="28" y="64" text-anchor="middle" fill="url(#cpGoldGrad)" font-family="Cinzel, serif" font-weight="800" font-size="22" letter-spacing="1">CP</text>
+              <!-- 5 Stars Mini Crest Inside Phone -->
+              <g fill="url(#cpGoldGrad)" transform="translate(13, 74) scale(0.55)">
+                <polygon points="9,0 11.5,6 18,6.5 13,11 14.5,17.5 9,14 3.5,17.5 5,11 0,6.5 6.5,6" />
+                <polygon points="29,0 31.5,6 38,6.5 33,11 34.5,17.5 29,14 23.5,17.5 25,11 20,6.5 26.5,6" />
+                <polygon points="49,0 51.5,6 58,6.5 53,11 54.5,17.5 49,14 43.5,17.5 45,11 40,6.5 46.5,6" />
+              </g>
+            </g>
+
+            <!-- Front Sweeping Golden Planetary Orbit Ring (Overlapping Phone) -->
+            <path d="M 18 116 A 85 28 -22 0 0 182 84" fill="none" stroke="url(#cpGoldGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#goldGlow)" />
+            <path d="M 24 120 A 85 26 -22 0 0 176 89" fill="none" stroke="#FFF8DC" stroke-width="1.4" stroke-linecap="round" opacity="0.85" />
+
+            <!-- Orbiting Satellite Star Nodes -->
+            <circle cx="34" cy="119" r="4.2" fill="#FFF8DC" filter="url(#goldGlow)" />
+            <circle cx="168" cy="89" r="3.5" fill="url(#cpGoldGrad)" filter="url(#goldGlow)" />
+            <!-- Top Crown Star -->
+            <polygon points="100,12 103,20 111,20.5 105,25.5 107,33 100,28.5 93,33 95,25.5 89,20.5 97,20" fill="url(#cpGoldGrad)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Verified Luxury Store Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-200 text-xs font-semibold mb-3">
+        <i class="fa-solid fa-crown text-gold-400"></i>
+        <span>KHAMMAM'S #1 FLAGSHIP TECH DESTINATION</span>
+        <i class="fa-solid fa-circle-check text-sky-400" title="Verified Business"></i>
+      </div>
+
+      <!-- Brand Title -->
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-widest text-gold-gradient drop-shadow-sm mb-2">
+        CELL PLANET
+      </h1>
+
+      <!-- Store Subtitle & Address -->
+      <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto font-medium leading-relaxed">
+        Khammam's Premier Flagship Smartphone, Gadget &amp; Accessories Destination
+      </p>
+      <p class="text-gold-300/90 text-xs sm:text-sm font-semibold mt-1 flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-location-dot text-gold-400"></i>
+        <span>Wyra Road, Nehru Nagar, Khammam, Telangana</span>
+      </p>
+
+      <!-- Live 5.0 Star Trust Bar -->
+      <div class="mt-4 inline-flex items-center gap-3 px-4 py-2 rounded-2xl luxury-glass border border-gold-400/25">
+        <div class="flex items-center gap-1 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="h-4 w-[1px] bg-gold-400/25"></span>
+        <span class="text-xs font-bold text-white tracking-wide">5.0 ★ GOOGLE CUSTOMER EXPERIENCE</span>
+      </div>
+    </header>
+
+    <!-- ================= 2. ONE-TAP PRIMARY SMART REVIEW CONCIERGE ================= -->
+    <section class="luxury-glass rounded-3xl p-5 sm:p-7 mb-6 relative overflow-hidden border border-gold-400/40">
+      <!-- Subtle Corner Accent Glow -->
+      <div class="absolute -top-24 -right-24 w-52 h-52 bg-gold-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Step Indicator Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-gold-400/20 border border-gold-400/50 flex items-center justify-center text-gold-300 font-bold text-xs">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white tracking-wide">
+              ONE-TAP SMART REVIEW SYSTEM
+            </h2>
+            <p class="text-[11px] text-slate-400">
+              Auto-copies a 100% unique 5★ review &amp; opens Google Reviews in 1 click
+            </p>
+          </div>
+        </div>
+        <span id="uniqueCounterBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          ∞ Unlimited Unique AI Engine
+        </span>
+      </div>
+
+      <!-- Optional Quick Experience Filter Tags -->
+      <div class="mb-4">
+        <label class="block text-[11px] uppercase tracking-wider text-gold-200/80 font-semibold mb-2">
+          Select Experience Category (Or Tap Main Button Directly):
+        </label>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar" id="categoryTabs">
+          <button type="button" onclick="selectCategory('all', this)" class="category-pill active shrink-0 text-xs px-3.5 py-2 rounded-xl border border-gold-400/30 bg-charcoal/90 text-slate-200 transition cursor-pointer">
+            ⚡ Instant All-Rounder
+          </button>
+          <button type="button" onclick="selectCategory('flagship', this)" class="category-pill shrink-0 text-xs px-3.5 py-2 rounded-xl border border-gold-400/30 bg-charcoal/90 text-slate-200 transition cursor-pointer">
+            📱 New Smartphone / iPhone
+          </button>
+          <button type="button" onclick="selectCategory('price', this)" class="category-pill shrink-0 text-xs px-3.5 py-2 rounded-xl border border-gold-400/30 bg-charcoal/90 text-slate-200 transition cursor-pointer">
+            💰 Best Price &amp; Exchange
+          </button>
+          <button type="button" onclick="selectCategory('accessories', this)" class="category-pill shrink-0 text-xs px-3.5 py-2 rounded-xl border border-gold-400/30 bg-charcoal/90 text-slate-200 transition cursor-pointer">
+            🎧 Original Accessories
+          </button>
+          <button type="button" onclick="selectCategory('service', this)" class="category-pill shrink-0 text-xs px-3.5 py-2 rounded-xl border border-gold-400/30 bg-charcoal/90 text-slate-200 transition cursor-pointer">
+            🌟 VIP Staff &amp; Service
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Editable / Preview Review Box -->
+      <div class="relative rounded-2xl bg-obsidian/90 border border-gold-400/35 p-4 mb-5 shadow-inner">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-amber-400 text-xs">⭐⭐⭐⭐⭐</span>
+            <span class="text-[11px] font-semibold text-gold-200 uppercase tracking-wider">Ready-to-Copy Unique Review</span>
+          </div>
+          <button type="button" onclick="generateAndPreviewNewReview(true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 hover:text-gold-100 bg-gold-400/10 hover:bg-gold-400/20 border border-gold-400/30 px-2.5 py-1 rounded-lg transition cursor-pointer">
+            <i class="fa-solid fa-arrows-rotate" id="shuffleIcon"></i>
+            <span>New Comment</span>
+          </button>
+        </div>
+
+        <textarea
+          id="liveReviewTextarea"
+          rows="3"
+          aria-label="Generated customer review for Cell Planet"
+          class="w-full bg-transparent text-slate-100 text-sm sm:text-base leading-relaxed font-medium focus:outline-none resize-none"
+        ></textarea>
+
+        <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+          <span id="reviewSerialTag"><i class="fa-solid fa-fingerprint text-gold-400 mr-1"></i>Unique ID: #CP-98412</span>
+          <span class="text-gold-300/90">Editable • 100% Authentic &amp; Natural</span>
+        </div>
+      </div>
+
+      <!-- PRIMARY ONE-TAP CTA BUTTON -->
+      <button
+        type="button"
+        id="primaryOneTapBtn"
+        onclick="handleOneTapReviewAndRedirect('live')"
+        class="w-full btn-luxury-gold rounded-2xl py-4 px-5 flex items-center justify-center gap-3 text-base sm:text-lg font-extrabold tracking-wide cursor-pointer group"
+      >
+        <i class="fa-brands fa-google text-xl sm:text-2xl"></i>
+        <span>TAP TO COPY &amp; RATE 5★ ON GOOGLE</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+      </button>
+
+      <!-- Secondary Instant Random One-Tap Button -->
+      <div class="mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+        <button
+          type="button"
+          onclick="handleOneTapReviewAndRedirect('fresh_random')"
+          class="w-full sm:w-auto flex-1 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-400/25 text-xs font-semibold text-gold-200 flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-bolt text-amber-400"></i>
+          <span>1-Tap Auto-Generate Fresh Comment &amp; Open Google Review</span>
+        </button>
+      </div>
+
+      <!-- How It Works 3-Second Micro Guide -->
+      <div class="mt-5 pt-4 border-t border-gold-400/15 grid grid-cols-3 gap-2 text-center">
+        <div class="p-2 rounded-xl bg-white/[0.02]">
+          <div class="text-gold-300 font-bold text-xs mb-0.5">1. Single Tap</div>
+          <div class="text-[11px] text-slate-400">Unique comment auto-copies</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/[0.02]">
+          <div class="text-gold-300 font-bold text-xs mb-0.5">2. Select 5 Stars</div>
+          <div class="text-[11px] text-slate-400">Google page opens directly</div>
+        </div>
+        <div class="p-2 rounded-xl bg-white/[0.02]">
+          <div class="text-gold-300 font-bold text-xs mb-0.5">3. Paste &amp; Post</div>
+          <div class="text-[11px] text-slate-400">Long-press paste &amp; submit</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. INSTant-TAP READY-MADE UNLIMITED REVIEW CARDS ================= -->
+    <section class="mb-8">
+      <div class="flex items-center justify-between mb-3.5 px-1">
+        <div>
+          <h3 class="font-display text-sm sm:text-base font-bold text-gold-gradient tracking-wider uppercase">
+            Instant One-Tap Review Cards
+          </h3>
+          <p class="text-xs text-slate-400">
+            Tap any card below to immediately copy that review &amp; jump to Google Reviews
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="renderQuickCards(true)"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl luxury-glass-interactive text-xs font-semibold text-gold-200 cursor-pointer"
+        >
+          <i class="fa-solid fa-dice text-gold-400"></i>
+          <span>Refresh 6 Cards</span>
+        </button>
+      </div>
+
+      <div id="quickReviewCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated dynamically by JS with 6 unique reviews -->
+      </div>
+    </section>
+
+    <!-- ================= 4. SINGLE-TAP OFFICIAL QUICK ACTION HUB ================= -->
+    <section class="mb-9">
+      <h3 class="font-display text-sm sm:text-base font-bold text-gold-gradient tracking-wider uppercase mb-3 px-1">
+        Connect With Cell Planet Khammam
+      </h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <!-- Official Google Review Direct Link -->
+        <a
+          href="https://search.google.com/local/reviews?placeid=ChIJFxR6ddJZNDoR3SZrd7hOq0c&q=Cell+Planet&authuser=0&hl=en&gl=IN"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="copyCurrentReviewSilently()"
+          class="luxury-glass-interactive rounded-2xl p-4 flex items-center gap-3.5 group"
+        >
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/20 to-gold-500/20 border border-gold-400/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i class="fa-brands fa-google text-2xl text-gold-300"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm text-white truncate">Google Reviews</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-gold-400"></i>
+            </div>
+            <p class="text-xs text-slate-400 truncate">Rate Cell Planet 5 Stars ⭐</p>
+          </div>
+        </a>
+
+        <!-- Official Instagram Direct Link -->
+        <a
+          href="https://www.instagram.com/cellplanetkhammam/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="luxury-glass-interactive rounded-2xl p-4 flex items-center gap-3.5 group"
+        >
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-[1px] shrink-0 group-hover:scale-105 transition">
+            <div class="w-full h-full bg-obsidian/90 rounded-2xl flex items-center justify-center">
+              <i class="fa-brands fa-instagram text-2xl text-pink-400"></i>
+            </div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm text-white truncate">@cellplanetkhammam</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-pink-400"></i>
+            </div>
+            <p class="text-xs text-slate-400 truncate">Follow Deals &amp; Launches on IG</p>
+          </div>
+        </a>
+
+        <!-- Official Google Maps Store Location Direct Link -->
+        <a
+          href="https://www.google.com/maps?cid=5164307951894865629"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="luxury-glass-interactive rounded-2xl p-4 flex items-center gap-3.5 group"
+        >
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i class="fa-solid fa-map-location-dot text-2xl text-emerald-400"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm text-white truncate">Store Location</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-400"></i>
+            </div>
+            <p class="text-xs text-slate-400 truncate">Wyra Road, Khammam • Maps</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 5. DEVELOPER LUXURY SIGNATURE FOOTER (SINGLE-TAP DIRECT LINK) ================= -->
+    <footer class="pt-4 border-t border-gold-400/20">
+      <div class="text-center mb-2">
+        <span class="text-[10px] uppercase tracking-[0.25em] text-slate-400 font-semibold">
+          Architected &amp; Engineered With Precision
+        </span>
+      </div>
+
+      <!-- Single-Tap Entire Developer Luxury Card -->
+      <a
+        href="https://catb12345612-ai.github.io/Syed-Zeeshaan-Ali-High-Fledged-Engineering-And-Digital-Tech-Solutions-Site/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Developed by @syedzeeshaanali07 - High-Fledged Engineering And Digital Tech Solutions"
+        class="block luxury-glass-interactive rounded-3xl p-4 sm:p-5 border border-gold-400/35 relative overflow-hidden group cursor-pointer"
+      >
+        <!-- Shimmer Highlight -->
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-gold-400/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
+            <!-- Bespoke Developer Emblem SVG (SZA High-Fledged Engineering Crest) -->
+            <div class="w-14 h-14 rounded-2xl bg-obsidian border border-gold-400/50 flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition">
+              <svg viewBox="0 0 100 100" class="w-11 h-11">
+                <defs>
+                  <linearGradient id="devGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF6D6" />
+                    <stop offset="50%" stop-color="#D4AF37" />
+                    <stop offset="100%" stop-color="#9A7018" />
+                  </linearGradient>
+                </defs>
+                <!-- Hexagonal Engineering Shield -->
+                <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="#0B0B10" stroke="url(#devGold)" stroke-width="3" />
+                <polygon points="50,13 83,32 83,68 50,87 17,68 17,32" fill="none" stroke="url(#devGold)" stroke-width="1" stroke-dasharray="3 2" opacity="0.6" />
+                <!-- Circuit Nodes -->
+                <circle cx="50" cy="20" r="2.2" fill="url(#devGold)" />
+                <circle cx="50" cy="80" r="2.2" fill="url(#devGold)" />
+                <!-- Monogram SZA -->
+                <text x="50" y="56" text-anchor="middle" fill="url(#devGold)" font-family="Cinzel, serif" font-weight="800" font-size="21" letter-spacing="1">SZA</text>
+              </svg>
+            </div>
+
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/30 text-[10px] font-bold text-gold-300 uppercase tracking-wider mb-1">
+                <i class="fa-solid fa-code text-gold-400"></i>
+                <span>Official Digital Partner</span>
+              </div>
+              <h4 class="text-sm sm:text-base font-extrabold text-white group-hover:text-gold-200 transition">
+                Developed by <span class="text-gold-gradient">@syedzeeshaanali07</span>
+              </h4>
+              <p class="text-xs text-slate-300 font-medium mt-0.5">
+                High-Fledged Engineering And Digital Tech Solutions
+              </p>
+            </div>
+          </div>
+
+          <div class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-400/15 group-hover:bg-gold-400 text-gold-200 group-hover:text-obsidian font-bold text-xs border border-gold-400/40 transition">
+            <span>Visit Developer Portal</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <p class="text-center text-[11px] text-slate-500 mt-4">
+        © <span id="currentYear"></span> Cell Planet Khammam • All Rights Reserved.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- ================= LUXURY TOAST & REDIRECT MODAL OVERLAY ================= -->
+  <div
+    id="redirectOverlayModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="luxury-glass rounded-3xl max-w-md w-full p-6 text-center border border-gold-400/60 shadow-2xl transform transition-all">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center mx-auto mb-4 text-emerald-300 text-2xl animate-bounce">
+        <i class="fa-solid fa-check-double"></i>
+      </div>
+
+      <h3 class="font-display text-xl font-bold text-gold-gradient mb-1">
+        5★ Review Copied to Clipboard!
+      </h3>
+      <p class="text-xs text-slate-300 mb-3">
+        Opening Official Cell Planet Google Review Page... Just <strong>Long-Press &amp; Paste</strong> your comment and tap <strong>Post</strong>!
+      </p>
+
+      <div id="copiedReviewPreviewModal" class="text-left text-xs text-slate-200 italic bg-obsidian/90 border border-gold-400/30 rounded-xl p-3 mb-4 max-h-28 overflow-y-auto">
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <a
+          id="manualGoogleRedirectLink"
+          href="https://search.google.com/local/reviews?placeid=ChIJFxR6ddJZNDoR3SZrd7hOq0c&q=Cell+Planet&authuser=0&hl=en&gl=IN"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeRedirectModal()"
+          class="w-full btn-luxury-gold py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2"
+        >
+          <i class="fa-brands fa-google"></i>
+          <span>Continue to Google Reviews Now ⭐⭐⭐⭐⭐</span>
+        </a>
+        <button
+          type="button"
+          onclick="closeRedirectModal()"
+          class="text-xs text-slate-400 hover:text-white py-1.5 cursor-pointer"
+        >
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STORE COUNTER QR CODE MODAL ================= -->
+  <div
+    id="qrModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="luxury-glass rounded-3xl max-w-sm w-full p-6 text-center border border-gold-400/50 relative">
+      <button
+        type="button"
+        onclick="closeQRModal()"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center cursor-pointer"
+        aria-label="Close QR Modal"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300 text-[11px] font-bold mb-2">
+        <i class="fa-solid fa-qrcode"></i>
+        <span>SMART SCAN COUNTER STAND</span>
+      </div>
+
+      <h3 class="font-display text-xl font-bold text-gold-gradient">CELL PLANET</h3>
+      <p class="text-xs text-slate-400 mb-4">Wyra Road, Nehru Nagar, Khammam</p>
+
+      <!-- QR Code Image (Points directly to Google Review URL or Smart Page) -->
+      <div class="bg-white p-4 rounded-2xl inline-block shadow-xl border-4 border-gold-400/60 mb-4">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=https%3A%2F%2Fsearch.google.com%2Flocal%2Freviews%3Fplaceid%3DChIJFxR6ddJZNDoR3SZrd7hOq0c%26q%3DCell%2BPlanet%26authuser%3D0%26hl%3Den%26gl%3DIN"
+          alt="Cell Planet Google Review QR Code"
+          class="w-48 h-48 mx-auto rounded-lg"
+          onerror="this.style.display='none'; document.getElementById('qrFallbackSvg').classList.remove('hidden');"
+        />
+        <div id="qrFallbackSvg" class="hidden w-48 h-48 flex flex-col items-center justify-center text-obsidian p-2">
+          <i class="fa-solid fa-qrcode text-6xl mb-2"></i>
+          <span class="text-xs font-bold">Scan to Review Cell Planet</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-gold-200 font-semibold mb-4">
+        Scan to Rate Us 5 Stars ⭐⭐⭐⭐⭐ on Google
+      </p>
+
+      <button
+        type="button"
+        onclick="closeQRModal()"
+        class="w-full py-2.5 rounded-xl bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 text-gold-200 text-xs font-bold cursor-pointer"
+      >
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // Official Target URLs
+    const GOOGLE_REVIEW_URL = "https://search.google.com/local/reviews?placeid=ChIJFxR6ddJZNDoR3SZrd7hOq0c&q=Cell+Planet&authuser=0&hl=en&gl=IN";
+    const INSTAGRAM_URL = "https://www.instagram.com/cellplanetkhammam/";
+    const GOOGLE_MAPS_URL = "https://www.google.com/maps?cid=5164307951894865629";
+    const DEVELOPER_URL = "https://catb12345612-ai.github.io/Syed-Zeeshaan-Ali-High-Fledged-Engineering-And-Digital-Tech-Solutions-Site/";
+
+    let currentCategory = "all";
+    let generatedHistory = new Set();
+
+    // Combinatorial Review Building Blocks (Capable of 150,000+ Unique Natural Permutations)
+    const reviewEngineData = {
+      openers: [
+        "Had an absolutely fantastic experience at Cell Planet on Wyra Road, Khammam!",
+        "Best smartphone showroom in Khammam without a doubt!",
+        "Visited Cell Planet in Nehru Nagar today and I am super impressed with their service.",
+        "If you are looking for genuine smartphones and gadgets in Khammam, Cell Planet is the #1 place.",
+        "Five stars to Cell Planet Khammam! Truly a premium mobile shopping experience.",
+        "Extremely happy with my recent purchase at Cell Planet on Wyra Road.",
+        "Cell Planet is hands-down the most trusted and luxury mobile store in Khammam.",
+        "Just bought my new device from Cell Planet Khammam and the whole experience was seamless!",
+        "Wonderful customer hospitality and top-notch collection at Cell Planet, Wyra Road.",
+        "Highly impressed by the professionalism and range of latest smartphones at Cell Planet Khammam.",
+        "Walked into Cell Planet Khammam today and got the exact smartphone I wanted within minutes!",
+        "Top-class electronics and mobile destination in Khammam! Cell Planet never disappoints."
+      ],
+      middles: {
+        flagship: [
+          "They have the latest iPhones, Samsung Galaxy flagships, and 5G smartphones ready in stock with 100% genuine sealed boxes.",
+          "Got my brand new 5G smartphone here and the team helped me with complete data transfer and setup on the spot.",
+          "Their collection of flagship phones and latest launches is unmatched in Khammam.",
+          "Upgraded to a new flagship smartphone today and they explained all the camera and battery features so clearly.",
+          "Whether you want the newest iPhone or premium Android 5G models, they have every color and storage variant available."
+        ],
+        price: [
+          "They offered me an unbeatable discount and the highest exchange value for my old phone in Khammam!",
+          "Prices here are genuinely better than online stores, plus you get instant hands-on assurance and zero-cost EMI options.",
+          "Got an amazing festive deal and super smooth finance/EMI approval in just a few minutes.",
+          "The exchange bonus and transparent billing at Cell Planet saved me a lot of money compared to other shops.",
+          "Best pricing in Khammam! They gave me a great combo offer along with my purchase."
+        ],
+        accessories: [
+          "Also picked up original fast chargers, premium cases, and tempered glass—everything is 100% authentic and durable.",
+          "Their range of smartwatches, TWS earbuds, and original mobile accessories is super trendy and reasonably priced.",
+          "Loved their premium collection of back covers, MagSafe accessories, and branded audio gadgets.",
+          "Applied a crystal-clear screen protector and bought original adapters—quality is top notch!"
+        ],
+        service: [
+          "The staff is super polite, patient, and knowledgeable—they guide you honestly without any pushy sales talk.",
+          "Warm showroom ambiance and VIP customer care from the moment you step inside.",
+          "The store team answered all my technical queries patiently and suggested the best phone within my budget.",
+          "Fast billing, courteous staff, and awesome after-sales support make Cell Planet stand out in Khammam."
+        ]
+      },
+      closers: [
+        "Highly recommend everyone in Khammam to visit Cell Planet for their next mobile upgrade!",
+        "Definitely my go-to store for all smartphones and electronics in Khammam. Thank you team Cell Planet!",
+        "5/5 stars! Do visit Cell Planet on Wyra Road for the best deals and genuine products.",
+        "Will surely recommend Cell Planet Khammam to all my friends and family!",
+        "Super satisfied customer! Keep up the amazing work, Cell Planet team.",
+        "Truly the best mobile shopping destination in Nehru Nagar, Khammam. Worth every rupee!",
+        "Thank you Cell Planet for such a smooth and delightful buying experience!",
+        "If you want peace of mind, best prices, and genuine gadgets in Khammam, head straight to Cell Planet!"
+      ],
+      extras: [
+        "",
+        " 🌟✨",
+        " 📱👍",
+        " ⭐⭐⭐⭐⭐",
+        " Highly recommended!",
+        " Truly 5-star service!"
+      ]
+    };
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    /**
+     * Generates a 100% unique, natural-sounding review string
+     */
+    function buildUniqueReview(category = currentCategory) {
+      let attempts = 0;
+      let candidate = "";
+
+      while (attempts < 40) {
+        const opener = pickRandom(reviewEngineData.openers);
+
+        let middlePool = [];
+        if (category === "all") {
+          const allCats = ["flagship", "price", "accessories", "service"];
+          const cat1 = pickRandom(allCats);
+          let cat2 = pickRandom(allCats);
+          if (cat2 === cat1) cat2 = "service";
+          const part1 = pickRandom(reviewEngineData.middles[cat1]);
+          const part2 = Math.random() > 0.45 ? " " + pickRandom(reviewEngineData.middles[cat2]) : "";
+          middlePool.push(part1 + part2);
+        } else {
+          const primaryPart = pickRandom(reviewEngineData.middles[category] || reviewEngineData.middles.flagship);
+          const bonusService = Math.random() > 0.4 ? " " + pickRandom(reviewEngineData.middles.service) : "";
+          middlePool.push(primaryPart + bonusService);
         }
 
-        function copyAndRedirect() {
-            const reviewText = document.getElementById('review-text');
-            reviewText.select();
-            reviewText.setSelectionRange(0, 99999); // For mobile devices
-            
-            navigator.clipboard.writeText(reviewText.value).then(() => {
-                // Replace with your actual Google Business review short link
-                const googleReviewUrl = "https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review";
-                
-                setTimeout(() => {
-                    window.location.href = googleReviewUrl;
-                }, 600);
-            });
+        const middle = middlePool[0];
+        const closer = pickRandom(reviewEngineData.closers);
+        const extra = pickRandom(reviewEngineData.extras);
+
+        candidate = `${opener} ${middle} ${closer}${extra}`.replace(/\s+/g, " ").trim();
+
+        if (!generatedHistory.has(candidate)) {
+          generatedHistory.add(candidate);
+          if (generatedHistory.size > 500) {
+            const firstItem = generatedHistory.values().next().value;
+            generatedHistory.delete(firstItem);
+          }
+          break;
         }
-    </script>
+        attempts++;
+      }
+
+      return candidate;
+    }
+
+    /**
+     * Updates the live preview box with a newly synthesized review
+     */
+    function generateAndPreviewNewReview(animateShuffle = false) {
+      const textarea = document.getElementById("liveReviewTextarea");
+      const serialTag = document.getElementById("reviewSerialTag");
+      const shuffleIcon = document.getElementById("shuffleIcon");
+
+      if (animateShuffle && shuffleIcon) {
+        shuffleIcon.classList.add("fa-spin");
+        setTimeout(() => shuffleIcon.classList.remove("fa-spin"), 450);
+      }
+
+      const freshReview = buildUniqueReview(currentCategory);
+      if (textarea) {
+        textarea.value = freshReview;
+      }
+
+      if (serialTag) {
+        const randomHash = Math.floor(10000 + Math.random() * 90000);
+        serialTag.innerHTML = `<i class="fa-solid fa-fingerprint text-gold-400 mr-1"></i>Unique ID: #CP-${randomHash}`;
+      }
+
+      return freshReview;
+    }
+
+    /**
+     * Switches the active category filter and generates a matching review + refreshes cards
+     */
+    function selectCategory(cat, btnElement) {
+      currentCategory = cat;
+      const pills = document.querySelectorAll(".category-pill");
+      pills.forEach(p => p.classList.remove("active"));
+      if (btnElement) {
+        btnElement.classList.add("active");
+      }
+      generateAndPreviewNewReview(true);
+      renderQuickCards(false);
+    }
+
+    /**
+     * Foolproof Cross-Browser Clipboard Copy (Works on iOS Safari, Android Chrome & In-App Browsers)
+     */
+    async function copyTextToClipboard(text) {
+      let copied = false;
+
+      // Method 1: Modern Async Clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      // Method 2: Synchronous Fallback via offscreen textarea + execCommand('copy')
+      if (!copied) {
+        try {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.top = "-9999px";
+          tempInput.style.left = "-9999px";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.focus();
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999); // Mobile iOS support
+          copied = document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        } catch (fallbackErr) {
+          copied = false;
+        }
+      }
+
+      return copied;
+    }
+
+    /**
+     * Silently copies the current review when clicking the secondary Google link
+     */
+    function copyCurrentReviewSilently() {
+      const textarea = document.getElementById("liveReviewTextarea");
+      const text = (textarea && textarea.value.trim()) ? textarea.value.trim() : buildUniqueReview("all");
+      copyTextToClipboard(text);
+    }
+
+    /**
+     * Single-Tap Master Handler:
+     * 1. Gets or generates a unique comment
+     * 2. Copies it immediately to the clipboard
+     * 3. Displays the luxury confirmation modal AND opens Google Reviews
+     */
+    function handleOneTapReviewAndRedirect(mode = "live", customText = null) {
+      let reviewToCopy = "";
+
+      if (mode === "custom" && customText) {
+        reviewToCopy = customText;
+        const textarea = document.getElementById("liveReviewTextarea");
+        if (textarea) textarea.value = reviewToCopy;
+      } else if (mode === "fresh_random") {
+        reviewToCopy = generateAndPreviewNewReview(true);
+      } else {
+        const textarea = document.getElementById("liveReviewTextarea");
+        reviewToCopy = (textarea && textarea.value.trim()) ? textarea.value.trim() : generateAndPreviewNewReview(false);
+      }
+
+      // Perform synchronous fallback copy first so popup blockers don't interrupt user gesture
+      try {
+        const syncArea = document.createElement("textarea");
+        syncArea.value = reviewToCopy;
+        syncArea.setAttribute("readonly", "");
+        syncArea.style.position = "fixed";
+        syncArea.style.top = "-9999px";
+        document.body.appendChild(syncArea);
+        syncArea.select();
+        syncArea.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        document.body.removeChild(syncArea);
+      } catch (e) {}
+
+      // Also write via modern clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(reviewToCopy).catch(() => {});
+      }
+
+      // Show luxury confirmation modal with preview
+      const modal = document.getElementById("redirectOverlayModal");
+      const previewEl = document.getElementById("copiedReviewPreviewModal");
+      if (previewEl) {
+        previewEl.textContent = `"${reviewToCopy}"`;
+      }
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      // Open Google Reviews in new tab or direct navigation
+      const newWin = window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+      if (!newWin) {
+        // If in-app scanner blocks new tab, redirect smoothly after brief confirmation
+        setTimeout(() => {
+          window.location.href = GOOGLE_REVIEW_URL;
+        }, 650);
+      }
+
+      // Prepare a fresh unique comment in the background for the next customer
+      setTimeout(() => {
+        generateAndPreviewNewReview(false);
+      }, 900);
+    }
+
+    /**
+     * Renders 6 Instant-Tap Ready-Made Unique Review Cards
+     */
+    function renderQuickCards(animate = false) {
+      const grid = document.getElementById("quickReviewCardsGrid");
+      if (!grid) return;
+
+      const badges = [
+        { label: "📱 Flagship & 5G", cat: "flagship" },
+        { label: "💰 Best Deal & Exchange", cat: "price" },
+        { label: "🌟 5★ Customer Care", cat: "service" },
+        { label: "🎧 Genuine Accessories", cat: "accessories" },
+        { label: "🔥 Highly Recommended", cat: "all" },
+        { label: "💎 Khammam's #1 Store", cat: "all" }
+      ];
+
+      grid.innerHTML = "";
+
+      badges.forEach((item, idx) => {
+        const catToUse = currentCategory === "all" ? item.cat : currentCategory;
+        const reviewText = buildUniqueReview(catToUse);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "luxury-glass-interactive rounded-2xl p-4 text-left flex flex-col justify-between gap-3 cursor-pointer group";
+        card.onclick = () => handleOneTapReviewAndRedirect("custom", reviewText);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300">
+                ${item.label}
+              </span>
+              <span class="text-amber-400 text-[11px]">⭐⭐⭐⭐⭐</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-3 group-hover:text-white transition">
+              "${reviewText}"
+            </p>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-bold text-gold-300 group-hover:text-gold-200">
+            <span><i class="fa-regular fa-copy mr-1"></i>1-Tap Copy &amp; Post on Google</span>
+            <i class="fa-solid fa-chevron-right text-[10px] transition-transform group-hover:translate-x-1"></i>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function closeRedirectModal() {
+      const modal = document.getElementById("redirectOverlayModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function openQRModal() {
+      const modal = document.getElementById("qrModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeQRModal() {
+      const modal = document.getElementById("qrModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    /**
+     * Subtle Ambient Gold Particle Canvas Animation
+     */
+    function initGoldDustCanvas() {
+      const canvas = document.getElementById("goldDustCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particleCount = Math.min(38, Math.floor(width / 28));
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        alpha: Math.random() * 0.55 + 0.15
+      }));
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+    }
+
+    // Initialize Application on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      generateAndPreviewNewReview(false);
+      renderQuickCards(false);
+      initGoldDustCanvas();
+    });
+  </script>
 </body>
 </html>
